@@ -1,15 +1,13 @@
 {
   lib,
   rustPlatform,
-  gitignore,
 
+  pkg-config,
   libgit2,
 }:
 
 let
-  inherit (gitignore.lib) gitignoreSource;
-
-  src = gitignoreSource ./.;
+  src = ./.;
   cargo-toml = lib.importTOML "${src}/Cargo.toml";
 in
 rustPlatform.buildRustPackage {
@@ -20,7 +18,10 @@ rustPlatform.buildRustPackage {
 
   cargoLock.lockFile = "${src}/Cargo.lock";
 
-  nativeBuildInputs = [ ];
+  nativeBuildInputs = [
+    pkg-config
+  ];
+
   buildInputs = [
     libgit2
   ];
